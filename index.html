@@ -2,106 +2,152 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Thumbtop · Control your Mac from iPhone and iPad</title>
+  <meta name="description" content="Turn your iPhone or iPad into a screen, keyboard and trackpad for your Mac. Explore Thumbtop’s two-thumb gestures and download the free Mac companion.">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://thumbtop.app/">
-  <meta name="description" content="Get the free Thumbtop Mac companion and learn how to pair an iPhone or iPad with your own Mac.">
-  <title>Thumbtop Mac · Free companion for iPhone and iPad</title>
-  <link rel="icon" href="thumbtop.png">
-  <link rel="stylesheet" href="site.css">
+  <meta property="og:url" content="https://thumbtop.app/">
+  <meta property="og:title" content="Thumbtop · Your Mac, unfolded.">
+  <meta property="og:description" content="Control your Mac from your iPhone or iPad.">
+  <meta property="og:image" content="https://thumbtop.app/assets/share.jpg">
+  <meta property="og:image:alt" content="Thumbtop showing a Mac desktop on a folding phone.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/thumbtop.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" as="image" href="assets/duo.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
 </head>
 <body id="top">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap mast">
-    <a class="brand" href="index.html"><img src="thumbtop.png" width="44" height="44" alt="">Thumbtop</a>
-    <nav aria-label="Main">
-      <a href="index.html" aria-current="page">Mac companion</a>
-      <a href="support.html">Support</a>
-      <a href="privacy.html">Privacy</a>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header class="wide">
+    <a class="brand" href="#top"><img src="assets/thumbtop.png" alt="" width="46" height="46">Thumbtop</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#features">Features</a><a href="#setup">Setup</a><a href="#pricing">Pricing</a><a href="support.html">Support</a>
     </nav>
+    <button class="mobile" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
   </header>
-  <main class="wrap" id="main">
-    <section class="hero product">
-      <div>
-        <p class="eyebrow">Free Mac companion</p>
-        <h1>Your Mac,<br>within reach.</h1>
-        <p>See your own Mac on your iPhone or iPad and work it with your thumbs. Pinch in to open an app. Hold the pinch to arrange a window. Scroll, click and type.</p>
+  <main id="main">
+
+    <section class="intro wide" aria-label="Thumbtop for Mac, iPhone and iPad">
+      <div class="stage">
+        <video id="duo" loop muted playsinline preload="metadata" width="1024" height="1280" poster="assets/duo.webp" aria-label="Thumbtop on a folding phone, switching between the Mac desktop, keyboard and trackpad.">
+          <source src="assets/duo.mp4" type="video/mp4">
+        </video>
+        <button id="playback" hidden aria-label="Play animation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8z" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+      <div class="lead">
+        <h1>Your Mac.<br>Unfolded.</h1>
+        <p>Control your Mac from your iPhone or iPad.</p>
         <div class="actions">
-          <a class="primary" href="#download">Download for Mac</a>
-          <a href="support.html#pair">Pair your devices</a>
+        <a class="button primary" href="https://lonk2006.github.io/thumbtop/downloads/Thumbtop-1.0.0-37.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/></svg>Download for Mac</a>
+        <a class="button play" href="assets/thumbtop.mp4" id="watch"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.3 3.2Q4.3 1 6.4 2.3L17 8.7Q19.1 10 17 11.3L6.4 17.7Q4.3 19 4.3 16.8Z" fill="currentColor" stroke="none"/></svg>Watch film</a>
+      </div>
+
+        <small>Free Mac companion · macOS 14 or later</small>
+      </div>
+    </section>
+    <section id="features" class="gallery">
+      <div class="wide">
+        <h2>Move windows with a pinch.</h2>
+        <p>Pinch in with both thumbs, slide to a position and lift.</p>
+              <div class="showcase">
+        <div class="phone horizontal">
+          <i></i><i></i><i></i>
+          <div class="screen">
+            <img id="desktop" src="assets/desktop.webp" fetchpriority="high" width="2100" height="967" alt="Thumbtop showing a weekend itinerary and calendar on a sample Mac desktop.">
+          </div>
+        </div>
+        <div class="views" role="group" aria-label="Explore the iPhone screen" hidden>
+          <button aria-pressed="true" data-view="desktop" data-description="Thumbtop showing a weekend itinerary and calendar on a sample Mac desktop."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>Desktop</button>
+          <button aria-pressed="false" data-view="pinch-menu" data-description="Pinch and hold with two thumbs to move the window to the left half of the Mac screen."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Thumb menu</button>
+          <button aria-pressed="false" data-view="switch-apps" data-description="Slide the app switcher to send Command-Tab from the iPhone."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2.5"/><path d="M8 18v.5q0 2 2 2h10q2 0 2-2v-7q0-2-2-2h-1"/></svg>Switch apps</button>
+          <button aria-pressed="false" data-view="displays" data-description="Select a Mac display to share, including a built-in display and two monitors."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="14" height="11" rx="2"/><rect x="18" y="6" width="5" height="12" rx="1.6"/><path d="M8 16v3M5 19h6"/></svg>Displays</button>
+        </div>
+        <span class="sr" role="status" id="status"></span>
+      </div>
+
+      </div>
+    </section>
+    <section class="width split block">
+      <div>
+        <h2>A keyboard and<br> a trackpad.</h2>
+        <div class="choices">
+          <details name="tool" open data-picture="keyboard" data-description="The full Mac keyboard and trackpad below a live desktop.">
+            <summary>Type and scroll</summary><p>Use a full Mac keyboard and trackpad together. Move the pointer with one finger, scroll with two, or hold Command and tap a shortcut.</p>
+          </details>
+          <details name="tool" data-picture="search" data-description="Thumb search finding New Note and New Folder on the Mac.">
+            <summary>Pinch to search</summary><p>Pinch in from the sides and lift to find apps, links and menu commands. Keep your thumbs down to arrange the front window instead.</p>
+          </details>
+          <details name="tool" data-picture="spaces" data-description="A view of Mac Spaces and the apps open on each desktop.">
+            <summary>Move between Spaces</summary><p>See which apps are open on each desktop. Tap a window to jump to it, or drag it to another Space.</p>
+          </details>
         </div>
       </div>
-      <div class="emblem" aria-hidden="true"><img src="thumbtop.png" width="512" height="512" alt=""></div>
-    </section>
-    <section class="release" id="download">
-      <div>
-        <p class="eyebrow">Download on Mac</p>
-        <h2>Thumbtop Mac</h2>
-        <p><strong>Free</strong> · macOS 14 or later</p>
-      </div>
-      <div>
-        <p>Sessions also need Thumbtop on an iPhone with iOS 17 or later or an iPad with iPadOS 17 or later. Use a rear camera for the first scan.</p>
-        <div class="actions"><a class="primary" id="mac-download" href="https://lonk2006.github.io/thumbtop/downloads/Thumbtop-1.0.0-37.zip">Download</a></div>
-        <p>Version <span id="mac-version">1.0.0</span> (<span id="mac-build">37</span>) · <span id="mac-chips">Apple silicon and Intel</span> · <span id="mac-bytes">5678518</span> bytes</p>
-        <p>SHA-256 <span id="mac-sha256">a806fbcfa00a524c094ac0acd37366fe558e517c970cd38c7867efd46cac058b</span></p>
+      <div class="portrait">
+        <div class="phone vertical"><div class="screen"><img id="tool" src="assets/keyboard.webp" loading="lazy" width="924" height="2008" alt="The full Mac keyboard and trackpad below a live desktop."></div></div>
       </div>
     </section>
-    <section class="row">
-      <div>
-        <p class="eyebrow">First session</p>
+    <div class="tint" id="setup">
+      <section class="width block">
         <h2>Start at your Mac.</h2>
-      </div>
-      <div>
-        <ol class="steps" role="list">
-          <li>
-            <h3>Choose the display.</h3>
-            <p>Join the same trusted Wi-Fi. Open Thumbtop on an awake, unlocked Mac and pick a display and connection. Allow Screen Recording. Leave <strong>Remote control</strong> off to start in view-only mode.</p>
-          </li>
-          <li>
-            <h3>Scan and compare.</h3>
-            <p>Click <strong>Start Sharing</strong>. In Thumbtop on your iPhone or iPad, tap <strong>Scan QR code</strong>. Check the address and choose <strong>Connect Once</strong>. Approve on your Mac only when all six digits match.</p>
-          </li>
-          <li>
-            <h3>Decide when to stop.</h3>
-            <p>Click <strong>Stop Sharing</strong> on your Mac before locking it, switching users or entering private information. To click and type next time, first turn on <strong>Remote control</strong> and allow Accessibility. Input can affect another display.</p>
-          </li>
+        <ol class="steps">
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="28" height="19" rx="3"/><path d="M16 23v5M10 28h12"/></svg><h3>Choose a display</h3><p>Open Thumbtop on your Mac and allow Screen Recording. Choose View Only or allow Accessibility to click and type.</p></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 10V5a2 2 0 0 1 2-2h5m12 0h5a2 2 0 0 1 2 2v5m0 12v5a2 2 0 0 1-2 2h-5m-12 0H5a2 2 0 0 1-2-2v-5M8 8h6v6H8zm10 0h6v6h-6zM8 18h6v6H8zm10 0h2v2m4-2v6h-6"/></svg><h3>Scan the QR code</h3><p>Join the same trusted Wi-Fi on both devices. Scan the Mac’s code in Thumbtop on your iPhone or iPad.</p></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 28 7v8q0 9-12 15Q4 24 4 15V7zM10.5 15l4 4 7-8"/></svg><h3>Match six digits</h3><p>Approve the connection on your Mac only if the digits match. Click Stop Sharing on your Mac when you’re done.</p></li>
         </ol>
-        <div class="actions"><a href="support.html#control">Learn the gestures</a><a href="privacy.html#session">See what you share</a></div>
+        <a class="inline" href="support.html#pair">Read the pairing guide</a>
+      </section>
+    </div>
+    <section id="pricing" class="width block">
+      <h2>Pricing</h2>
+      <div class="plans">
+        <article>
+          <h3>Plus Yearly</h3><p class="price">$24.99 <span>/ year</span></p>
+          <p>Check Apple’s purchase screen for a 3-day free trial. If offered, you pay nothing for the first three days. The subscription then renews at $24.99 per year until canceled.</p>
+        </article>
+        <article>
+          <h3>Plus Lifetime</h3><p class="price">$39.99 <span>once</span></p>
+          <p>Pay once for the same Plus features, including saved Macs and Away Access. No trial or recurring charge.</p>
+        </article>
+      </div>
+      <p class="fine">US prices. Purchase in the iPhone or iPad app. To avoid a trial charge, cancel in Apple Subscriptions at least 24 hours before the trial ends. <a href="support.html#plus">Manage Plus</a></p>
+    </section>
+    <section id="faq" class="width block">
+      <h2>FAQ</h2>
+      <div>
+        <details><summary>What devices do I need?</summary><p>A Mac running macOS 14 or later, plus an iPhone or iPad with iOS or iPadOS 17 or later and a rear camera.</p></details>
+        <details><summary>Can I try it without connecting?</summary><p>Yes. Tap Try gestures offline to practice on the sample desktop. You can explore the keyboard, shortcuts and gestures without sharing your screen.</p></details>
+        <details><summary>Can I use Thumbtop away from home?</summary><p>With Plus, set up <a href="support.html#away">Away Access</a> in person. For access from another network, use your own private VPN. Leave your Mac awake, signed in and running Thumbtop. After a restart you’ll need to sign in locally.</p></details>
+        <details><summary>Who can see my screen?</summary><p>Thumbtop encrypts the connection between your Mac and the device you approve. Anyone looking at either display can see what you share. The optional Ask your Mac feature sends requests, screen images and interface details to Anthropic through your account when enabled. Read the <a href="privacy.html">privacy policy</a>.</p></details>
+        <details><summary>How do I get help?</summary><p>Start with the <a href="support.html">support guide</a> for pairing, permissions and troubleshooting. You can also <a href="support.html#contact">contact support</a>.</p></details>
       </div>
     </section>
-    <section class="row">
-      <div>
-        <p class="eyebrow">Two thumbs</p>
-        <h2>Pinch to open anything.</h2>
-      </div>
-      <div>
-        <h3>Thumb search</h3>
-        <p>Pinch in from the sides of the picture and lift. Search your Mac’s apps, the front app’s menu commands, links you saved on the Mac and Thumbtop’s settings.</p>
-        <h3>Thumb menu</h3>
-        <p>Pinch in and keep both thumbs down. Slide to a spot and lift to fill the screen, use the left or right half, or put the window back. Choose what each spot does, or add your own keys.</p>
-        <p>Both need <strong>Remote control</strong> on your Mac. You can reach the same actions from the on-screen controls.</p>
-      </div>
-    </section>
-    <section class="row">
-      <div>
-        <p class="eyebrow">Free and Plus</p>
-        <h2>Scan each time or save your Mac.</h2>
-      </div>
-      <div>
-        <h3>Connect Once · Free</h3>
-        <p>Start as many sessions as you like. Each one needs a fresh QR code and your approval on the Mac. The Mac companion is free. No ads or Thumbtop account. No payment is required to connect this way.</p>
-        <h3>Thumbtop Plus · Two ways to pay</h3>
-        <p>Choose <strong>$39.99 once for lifetime access</strong> or <strong>$24.99 per year</strong> in the US. Both options save your Macs and include Away Access for one saved device at a time. Each new regular share still needs approval on the Mac.</p>
-        <p>The yearly plan renews automatically until canceled. Manage or cancel it in Apple Subscriptions. Lifetime access has no recurring charge.</p>
-        <p>Set up Away Access in person. Keep the Mac awake with Thumbtop open. Face ID or Touch ID authorizes each connection. If you set it up on the Mac, it can also unlock a locked Mac. It cannot wake a sleeping Mac or sign in after a restart. Off-site access needs a reachable private route through your own VPN.</p>
-        <p>The App Store shows the price in your currency before you buy.</p>
-        <div class="actions"><a href="support.html#plus">Plus and restoration</a><a href="support.html#away">Away Access setup</a></div>
-      </div>
+    <section id="download">
+      <img src="assets/thumbtop.png" loading="lazy" width="90" height="90" alt="">
+      <h2>Get Thumbtop Mac.</h2>
+      <p>Free companion for <span id="mac-chips">Apple silicon and Intel</span> Macs.</p>
+      <a class="button primary" id="mac-download" href="https://lonk2006.github.io/thumbtop/downloads/Thumbtop-1.0.0-37.zip">Download for Mac</a>
+      <small>macOS 14+ · Version <span id="mac-version">1.0.0</span> (<span id="mac-build">37</span>) · 5.7 MB</small>
+      <small>Requires Thumbtop on iOS or iPadOS 17 or later</small>
+      <details class="checksum"><summary>Verify download</summary><p><span id="mac-bytes">5678518</span> bytes · SHA-256</p><code id="mac-sha256">a806fbcfa00a524c094ac0acd37366fe558e517c970cd38c7867efd46cac058b</code></details>
     </section>
   </main>
-  <footer class="wrap">
-    <span>Thumbtop · Mac companion</span>
-    <a href="support.html#contact">Get help</a>
-    <a href="#top">Back to top</a>
+  <footer class="wide">
+    <a class="brand" href="#top"><img src="assets/thumbtop.png" alt="" width="36" height="36">Thumbtop</a>
+    <a href="#faq">FAQ</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a>
+    <small>© 2026 Riyaan Aldimassi</small>
   </footer>
+</div>
+<dialog id="demo" aria-label="Thumbtop product demo">
+  <button autofocus type="button" aria-label="Close demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  <video controls playsinline muted preload="none" poster="assets/film.webp" aria-label="Silent 3D illustration of Thumbtop on a folding phone" aria-describedby="description" src="assets/thumbtop.mp4"></video>
+  <p class="sr" id="description">A folding phone opens onto a sample Mac desktop. Two thumbs pinch to arrange windows. The view switches to Spaces, then a keyboard and trackpad appear for typing and switching apps.</p>
+</dialog>
 </body>
 </html>
