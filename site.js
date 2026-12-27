@@ -35,9 +35,12 @@ options.forEach((button, index) => {
     select("#status").textContent = button.dataset.description;
   });
   button.addEventListener("keydown", (event) => {
-    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
     event.preventDefault();
-    const next = options[(index + (event.key === "ArrowLeft" ? -1 : 1) + options.length) % options.length];
+    const next =
+      options[
+        (index + (["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 1) + options.length) % options.length
+      ];
     next.focus();
     next.click();
   });
@@ -49,6 +52,29 @@ for (const part of document.querySelectorAll(".choices details")) {
 }
 const demo = select("#demo");
 const film = select("#demo video");
+const seek = select("#demo input");
+function bindPlayback(video, toggle) {
+  video.addEventListener("click", toggle);
+  video.addEventListener("keydown", (event) => {
+    if (event.key === " " || event.key === "Enter") {
+      event.preventDefault();
+      if (!event.repeat) toggle();
+    }
+  });
+}
+bindPlayback(film, () => {
+  if (film.paused) film.play().catch(() => {});
+  else film.pause();
+});
+film.addEventListener("loadedmetadata", () => {
+  seek.max = film.duration;
+});
+film.addEventListener("timeupdate", () => {
+  seek.value = film.currentTime;
+});
+seek.addEventListener("input", () => {
+  film.currentTime = Number(seek.value);
+});
 select("#watch").addEventListener("click", (event) => {
   if (!demo.showModal) return;
   event.preventDefault();
@@ -64,35 +90,62 @@ demo.addEventListener("close", () => {
   film.currentTime = 0;
 });
 
-// Keep the inline film quiet, pause outside the viewport, and honor a manual pause.
+// Respect manual stops across scrolling, switching tabs and watching the longer film.
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+function inlineFilm(video) {
+  let wantsMotion = !reduced.matches;
+  let inView = !("IntersectionObserver" in window);
+  function sync() {
+    if (wantsMotion && inView && !document.hidden && !demo.open) {
+      video.muted = true;
+      video.play().catch(() => {
+        /* Browsers may keep the poster in low power mode. */
+      });
+    } else video.pause();
+  }
+  function toggle() {
+    wantsMotion = video.paused;
+    sync();
+  }
+  video.tabIndex = 0;
+  video.setAttribute("aria-describedby", "motion-help");
+  bindPlayback(video, toggle);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    }).observe(video);
+  }
+  reduced.addEventListener("change", () => {
+    wantsMotion = !reduced.matches;
+    sync();
+  });
+  document.addEventListener("visibilitychange", sync);
+  select("#watch").addEventListener("click", sync);
+  demo.addEventListener("close", sync);
+  sync();
+}
+document.querySelectorAll(".loop").forEach(inlineFilm);
+
 const duo = select("#duo");
-const player = select("#playback");
-let requested = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-let visible = true;
-function syncPlayback() {
-  if (requested && visible && !document.hidden && !demo.open) {
-    duo.muted = true;
-    duo.play().catch(() => state(true));
-  } else duo.pause();
+const chapters = select(".chapters");
+const cues = Array.from(chapters.querySelectorAll("button"));
+const caption = chapters.querySelector("p");
+function showCue(current) {
+  if (current.hasAttribute("aria-current")) return;
+  for (const cue of cues) cue.removeAttribute("aria-current");
+  current.setAttribute("aria-current", "true");
+  caption.textContent = current.getAttribute("aria-label");
 }
-function state(paused) {
-  player.setAttribute("aria-label", paused ? "Play animation" : "Pause animation");
-  player.querySelector("path").setAttribute("d", paused ? "M6 4v16l13-8z" : "M6 4h4v16H6zm8 0h4v16h-4z");
+for (const cue of cues) {
+  cue.addEventListener("click", () => {
+    duo.currentTime = Number(cue.dataset.time) + (duo.paused ? 0.84 : 0.05);
+    showCue(cue);
+  });
 }
-player.hidden = false;
-duo.addEventListener("play", () => state(false));
-duo.addEventListener("pause", () => state(true));
-player.addEventListener("click", () => {
-  requested = duo.paused;
-  syncPlayback();
+duo.addEventListener("timeupdate", () => {
+  let current = cues[0];
+  for (const cue of cues) if (Number(cue.dataset.time) <= duo.currentTime) current = cue;
+  showCue(current);
 });
-film.addEventListener("play", syncPlayback);
-demo.addEventListener("close", syncPlayback);
-document.addEventListener("visibilitychange", syncPlayback);
-if ("IntersectionObserver" in window) {
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    syncPlayback();
-  }).observe(duo);
-}
-syncPlayback();
+chapters.hidden = false;

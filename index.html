@@ -8,10 +8,10 @@
       name="description"
       content="Turn your iPhone or iPad into a screen, keyboard and trackpad for your Mac. Explore Thumbtop’s two-thumb gestures and download the free Mac companion."
     />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#000000" />
     <link rel="canonical" href="https://thumbtop.app/" />
     <meta property="og:url" content="https://thumbtop.app/" />
-    <meta property="og:title" content="Thumbtop · Your Mac, unfolded." />
+    <meta property="og:title" content="Thumbtop · Control your Mac from iPhone and iPad" />
     <meta property="og:description" content="Control your Mac from your iPhone or iPad." />
     <meta property="og:image" content="https://thumbtop.app/assets/share.jpg" />
     <meta property="og:image:alt" content="Thumbtop showing a Mac desktop on a folding phone." />
@@ -19,82 +19,125 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/thumbtop.png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-    <link rel="preload" as="image" href="assets/duo.webp" />
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="site.js"></script>
+    <link rel="preload" as="image" href="assets/duo.webp?v=3" />
+    <link rel="stylesheet" href="style.css?v=3" />
+    <script defer src="site.js?v=3"></script>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
     <div class="page">
-      <header class="wide">
-        <a class="brand" href="#top"
-          ><img src="assets/thumbtop.png" alt="" width="46" height="46" />Thumbtop</a
-        >
-        <nav id="nav" aria-label="Main">
-          <a href="#features">Features</a><a href="#setup">Setup</a><a href="#pricing">Pricing</a
-          ><a href="support.html">Support</a>
-        </nav>
-        <button
-          class="mobile"
-          aria-expanded="false"
-          aria-controls="nav"
-          aria-label="Toggle navigation"
-          hidden
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18" /></svg>
-        </button>
+      <header>
+        <div class="wide bar">
+          <a class="brand" href="#top"><img src="assets/mark.svg" width="27" height="27" alt="" />Thumbtop</a>
+          <button
+            class="mobile"
+            aria-expanded="false"
+            aria-controls="nav"
+            aria-label="Toggle navigation"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18" /></svg>
+          </button>
+          <nav id="nav" aria-label="Main">
+            <a href="#demos">Demos</a><a href="#features">Features</a><a href="#setup">Setup</a
+            ><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="support.html">Support</a>
+          </nav>
+          <a class="get" href="#download">Get Thumbtop</a>
+        </div>
       </header>
       <main id="main">
-        <section class="intro wide" aria-label="Thumbtop for Mac, iPhone and iPad">
+        <p class="sr" id="motion-help">Tap the animation or press Space to stop or resume it.</p>
+        <section class="intro" aria-label="Thumbtop for Mac, iPhone and iPad">
           <div class="stage">
             <video
               id="duo"
+              class="loop"
               loop
               muted
               playsinline
               preload="metadata"
-              width="1024"
-              height="1280"
-              poster="assets/duo.webp"
-              aria-label="Thumbtop on a folding phone, switching between the Mac desktop, keyboard and trackpad."
+              width="1728"
+              height="1080"
+              poster="assets/duo.webp?v=3"
+              aria-label="Duo animation. A folding phone opens onto the Mac desktop, keyboard and trackpad."
             >
-              <source src="assets/duo.mp4" type="video/mp4" />
+              <source
+                src="assets/duo-mobile.mp4"
+                media="(max-width: 680px) and (orientation: portrait)"
+                type="video/mp4"
+              />
+              <source src="assets/duo.mp4?v=3" type="video/mp4" />
             </video>
-            <button id="playback" hidden aria-label="Play animation">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 4v16l13-8z" fill="currentColor" stroke="none" />
-              </svg>
-            </button>
           </div>
-          <div class="lead">
-            <h1>Your Mac.<br />Unfolded.</h1>
-            <p>Control your Mac from your iPhone or iPad.</p>
-            <div class="actions">
-              <a
-                class="button primary"
-                href="https://lonk2006.github.io/thumbtop/downloads/Thumbtop-1.0.0-37.zip"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 3v12m-5-5 5 5 5-5M3 15v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3" /></svg
-                >Download for Mac</a
-              >
-              <a class="button play" href="assets/thumbtop.mp4" id="watch"
-                ><svg viewBox="0 0 20 20" aria-hidden="true">
-                  <path
-                    d="M4.3 3.2Q4.3 1 6.4 2.3L17 8.7Q19.1 10 17 11.3L6.4 17.7Q4.3 19 4.3 16.8Z"
-                    fill="currentColor"
-                    stroke="none"
-                  /></svg
-                >Watch film</a
-              >
+          <div class="wide titles">
+            <div class="lead">
+              <h1>Control your Mac<br />from iPhone or iPad</h1>
+              <div class="actions">
+                <a
+                  class="button primary"
+                  href="https://lonk2006.github.io/thumbtop/downloads/Thumbtop-1.0.0-37.zip"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v12m-5-5 5 5 5-5M3 15v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3" /></svg
+                  >Download for Mac</a
+                >
+                <a class="button play" href="assets/thumbtop.mp4" id="watch">Watch the film</a>
+              </div>
             </div>
-
-            <small>Free Mac companion · macOS 14 or later</small>
+            <div class="chapters" hidden>
+              <p aria-hidden="true">Keyboard and trackpad</p>
+              <div role="group" aria-label="Duo scenes">
+                <button data-time="0" aria-label="Keyboard and trackpad" aria-current="true"></button>
+                <button data-time="3.8" aria-label="Pinch to arrange windows"></button>
+                <button data-time="6.35" aria-label="Your Mac desktop"></button>
+                <button data-time="9.52" aria-label="Switch between apps"></button>
+                <button data-time="11.26" aria-label="Move between Spaces"></button>
+              </div>
+            </div>
           </div>
         </section>
-        <section id="features" class="gallery">
-          <div class="wide">
-            <h2>Move windows with a pinch.</h2>
-            <p>Pinch in with both thumbs, slide to a position and lift.</p>
+        <section id="demos" class="width block" aria-label="Gesture demos">
+          <figure>
+            <video
+              width="720"
+              height="900"
+              class="loop"
+              src="assets/pinch.mp4"
+              poster="assets/pinch.webp"
+              aria-label="Two thumb touches move together, then select the left half of the screen."
+              muted
+              loop
+              playsinline
+              preload="none"
+            ></video>
+            <figcaption>
+              <h2>Pinch to move a window</h2>
+              <p>
+                Bring your thumbs together and hold. Slide to the left, then lift to snap the window to that
+                side.
+              </p>
+            </figcaption>
+          </figure>
+          <figure>
+            <video
+              width="720"
+              height="900"
+              class="loop"
+              src="assets/keys.mp4"
+              poster="assets/keys.webp"
+              aria-label="Holding Command and tapping Tab opens the Mac app switcher above the trackpad."
+              muted
+              loop
+              playsinline
+              preload="none"
+            ></video>
+            <figcaption>
+              <h2>Switch apps with ⌘ Tab</h2>
+              <p>Hold Command with one thumb. Tap Tab with the other to cycle through your open apps.</p>
+            </figcaption>
+          </figure>
+        </section>
+        <section id="features" class="gallery block" aria-label="Explore Thumbtop">
+          <div class="width">
             <div class="showcase">
               <div class="phone horizontal">
                 <i></i><i></i><i></i>
@@ -115,55 +158,38 @@
                   data-view="desktop"
                   data-description="Thumbtop showing a weekend itinerary and calendar on a sample Mac desktop."
                 >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="2" y="4" width="20" height="13" rx="2" />
-                    <path d="M12 17v3m-4 0h8" /></svg
-                  >Desktop
+                  Desktop<span>Tap to click. Swipe to scroll, or hold and slide to drag.</span>
                 </button>
                 <button
                   aria-pressed="false"
                   data-view="pinch-menu"
                   data-description="Pinch and hold with two thumbs to move the window to the left half of the Mac screen."
                 >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="3" y="3" width="7" height="7" rx="2" />
-                    <rect x="14" y="3" width="7" height="7" rx="2" />
-                    <rect x="3" y="14" width="7" height="7" rx="2" />
-                    <rect x="14" y="14" width="7" height="7" rx="2" /></svg
-                  >Thumb menu
+                  Thumb menu<span>Hold a pinch to see where you can place the front window.</span>
                 </button>
                 <button
                   aria-pressed="false"
                   data-view="switch-apps"
                   data-description="Slide the app switcher to send Command-Tab from the iPhone."
                 >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="2" y="4" width="14" height="11" rx="2.5" />
-                    <path d="M8 18v.5q0 2 2 2h10q2 0 2-2v-7q0-2-2-2h-1" /></svg
-                  >Switch apps
+                  App switcher<span>Slide across your open apps and lift to switch.</span>
                 </button>
                 <button
                   aria-pressed="false"
                   data-view="displays"
                   data-description="Select a Mac display to share, including a built-in display and two monitors."
                 >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="1" y="4" width="14" height="11" rx="2" />
-                    <rect x="18" y="6" width="5" height="12" rx="1.6" />
-                    <path d="M8 16v3M5 19h6" /></svg
-                  >Displays
+                  Displays<span>Choose which Mac display to view on your device.</span>
                 </button>
               </div>
               <span class="sr" role="status" id="status"></span>
             </div>
           </div>
         </section>
+
         <section class="width split block">
           <div>
-            <h2>
-              A keyboard and<br />
-              a trackpad.
-            </h2>
+            <h2>In portrait</h2>
             <div class="choices">
               <details
                 name="tool"
@@ -218,13 +244,9 @@
         </section>
         <div class="tint" id="setup">
           <section class="width block">
-            <h2>Start at your Mac.</h2>
+            <h2>Setting up Thumbtop</h2>
             <ol class="steps">
               <li>
-                <svg viewBox="0 0 32 32" aria-hidden="true">
-                  <rect x="2" y="4" width="28" height="19" rx="3" />
-                  <path d="M16 23v5M10 28h12" />
-                </svg>
                 <h3>Choose a display</h3>
                 <p>
                   Open Thumbtop on your Mac and allow Screen Recording. Choose View Only or allow
@@ -232,11 +254,6 @@
                 </p>
               </li>
               <li>
-                <svg viewBox="0 0 32 32" aria-hidden="true">
-                  <path
-                    d="M3 10V5a2 2 0 0 1 2-2h5m12 0h5a2 2 0 0 1 2 2v5m0 12v5a2 2 0 0 1-2 2h-5m-12 0H5a2 2 0 0 1-2-2v-5M8 8h6v6H8zm10 0h6v6h-6zM8 18h6v6H8zm10 0h2v2m4-2v6h-6"
-                  />
-                </svg>
                 <h3>Scan the QR code</h3>
                 <p>
                   Join the same trusted Wi-Fi on both devices. Scan the Mac’s code in Thumbtop on your iPhone
@@ -244,9 +261,6 @@
                 </p>
               </li>
               <li>
-                <svg viewBox="0 0 32 32" aria-hidden="true">
-                  <path d="M16 2.5 28 7v8q0 9-12 15Q4 24 4 15V7zM10.5 15l4 4 7-8" />
-                </svg>
                 <h3>Match six digits</h3>
                 <p>
                   Approve the connection on your Mac only if the digits match. Click Stop Sharing on your Mac
@@ -259,7 +273,7 @@
         </div>
         <section id="pricing" class="width block">
           <div>
-            <h2>Pricing</h2>
+            <h2>Thumbtop Plus</h2>
             <p>
               Set up your Mac and practice gestures for free. Live sessions on iPhone and iPad require Plus or
               an active trial.
@@ -267,7 +281,7 @@
           </div>
           <div class="plans">
             <article>
-              <h3>Plus Yearly</h3>
+              <h3>Yearly</h3>
               <p class="price">$24.99 <span>/ year</span></p>
               <p>
                 If Apple offers you a 3-day free trial, billing starts after the trial. Plus renews at $24.99
@@ -275,7 +289,7 @@
               </p>
             </article>
             <article>
-              <h3>Plus Lifetime</h3>
+              <h3>Lifetime</h3>
               <p class="price">$39.99 <span>once</span></p>
               <p>
                 Pay once for the same Plus features, including saved Macs and Away Access. No trial or
@@ -333,7 +347,7 @@
         </section>
         <section id="download">
           <img src="assets/thumbtop.png" loading="lazy" width="90" height="90" alt="" />
-          <h2>Get Thumbtop Mac.</h2>
+          <h2>Thumbtop for Mac</h2>
           <p>Free companion for <span id="mac-chips">Apple silicon and Intel</span> Macs.</p>
           <a
             class="button primary"
@@ -354,9 +368,7 @@
         </section>
       </main>
       <footer class="wide">
-        <a class="brand" href="#top"
-          ><img src="assets/thumbtop.png" alt="" width="36" height="36" />Thumbtop</a
-        >
+        <a class="brand" href="#top"><img src="assets/mark.svg" width="27" height="27" alt="" />Thumbtop</a>
         <a href="#faq">FAQ</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a
         ><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a>
         <small>© 2026 Riyaan Aldimassi</small>
@@ -367,15 +379,16 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6" /></svg>
       </button>
       <video
-        controls
+        tabindex="0"
         playsinline
         muted
         preload="none"
         poster="assets/film.webp"
         aria-label="Silent 3D illustration of Thumbtop on a folding phone"
-        aria-describedby="description"
+        aria-describedby="description motion-help"
         src="assets/thumbtop.mp4"
       ></video>
+      <input type="range" min="0" max="20" step="0.1" value="0" aria-label="Film position in seconds" />
       <p class="sr" id="description">
         A folding phone opens onto a sample Mac desktop. Two thumbs pinch to arrange windows. The view
         switches to Spaces, then a keyboard and trackpad appear for typing and switching apps.

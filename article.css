@@ -1,13 +1,13 @@
 :root {
-  color-scheme: light;
-  --ink: #101010;
-  --body: #424242;
-  --line: #dbe5ee;
-  --link: #242424;
+  color-scheme: dark;
+  --ink: #fafafa;
+  --body: #bbbcc0;
+  --line: #29292c;
+  --link: #f7f7f7;
   --gutter: clamp(20px, 5vw, 76px);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   color: var(--body);
-  background: white;
+  background: black;
   -webkit-text-size-adjust: 100%;
 }
 * {
@@ -15,13 +15,13 @@
 }
 body {
   margin: 0;
-  background: white no-repeat;
+  background: black no-repeat;
   font-size: 1.0625rem;
   line-height: 1.66;
   overflow-wrap: anywhere;
 }
 .wrap {
-  width: min(1100px, 100% - 2 * var(--gutter));
+  width: min(1260px, 100% - 2 * var(--gutter));
   margin-inline: auto;
 }
 #main {
@@ -33,7 +33,7 @@ a {
   text-underline-offset: 0.22em;
 }
 a:hover {
-  color: #063563;
+  color: white;
   text-decoration-thickness: 2px;
 }
 :focus-visible {
@@ -47,7 +47,7 @@ a:hover {
   top: 1rem;
   z-index: 1;
   padding: 0.6rem 1rem;
-  background: white;
+  background: black;
   transform: translateY(-200%);
 }
 .skip:focus {
@@ -63,7 +63,7 @@ footer,
   align-items: center;
 }
 .mast {
-  min-height: 88px;
+  min-height: 68px;
   gap: clamp(14px, 3vw, 38px);
   justify-content: space-between;
 }
@@ -87,23 +87,23 @@ footer,
 .mast .brand {
   gap: 6px;
   color: var(--ink);
-  font-size: 1.42rem;
-  font-weight: 720;
+  font-size: 1.2rem;
+  font-weight: 600;
   letter-spacing: -0.05em;
 }
 .brand img {
-  margin-left: -4px;
+  margin-right: 2px;
 }
 .mast .download {
   min-height: 40px;
-  border-radius: 10px;
+  border-radius: 24px;
   background: var(--ink);
-  color: white;
+  color: black;
   padding: 7px 19px;
   font-weight: 600;
 }
 .mast .download:hover {
-  background: #284664;
+  background: #d6d6d6;
 }
 .hero {
   text-align: center;
@@ -126,10 +126,10 @@ dt {
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(2.6rem, 7vw, 5.2rem);
+  font-size: clamp(2.2rem, 5vw, 3.75rem);
   letter-spacing: -0.035em;
   line-height: 1.05;
-  font-weight: 710;
+  font-weight: 560;
 }
 .hero p {
   margin: 0 auto;
@@ -137,9 +137,9 @@ h1 {
 .eyebrow {
   padding-bottom: 1rem;
   font-size: 0.83rem;
-  font-weight: 650;
+  font-weight: 550;
   letter-spacing: 0.08em;
-  color: #375b7b;
+  color: #a1a1a6;
   text-transform: uppercase;
 }
 .hero h1 + p {
@@ -167,7 +167,7 @@ h1 {
 .contents + p {
   margin-top: 1rem;
   font-size: 0.88rem;
-  color: #54677b;
+  color: #a1a1a6;
 }
 .row {
   display: grid;
@@ -181,7 +181,7 @@ h1 {
   position: sticky;
   top: 36px;
   font-size: clamp(1.75rem, 3vw, 2.12rem);
-  font-weight: 680;
+  font-weight: 550;
   letter-spacing: -0.045em;
 }
 .row:target h2 {
@@ -198,7 +198,7 @@ dt {
   font-size: 1.26rem;
   line-height: 1.32;
   letter-spacing: -0.028em;
-  font-weight: 650;
+  font-weight: 550;
 }
 h3:not(:first-child),
 dt:not(:first-child) {
@@ -246,8 +246,8 @@ strong {
   width: 2.15rem;
   height: 2.15rem;
   border-radius: 50%;
-  color: #194d80;
-  background: #e7f3ff;
+  color: white;
+  background: #222224;
   font-weight: 670;
 }
 details {
@@ -281,7 +281,7 @@ summary::after {
   border-bottom: 2px solid;
   transform: rotate(45deg);
   margin: -5px 5px 0 0;
-  color: #687f97;
+  color: #a1a1a6;
 }
 details[open] summary::after {
   transform: rotate(225deg);
@@ -328,7 +328,7 @@ footer a {
     width: 100%;
     justify-content: space-between;
     gap: 8px;
-    border-bottom: 1px solid #101c2b19;
+    border-bottom: 1px solid var(--line);
   }
   .mast .brand {
     font-size: 1.24rem;
@@ -368,7 +368,7 @@ footer a {
     border-radius: 50%;
     text-align: center;
     line-height: 2rem;
-    background: #e7f3ff;
+    background: #222224;
     flex: 0 0 2rem;
   }
   footer span {
@@ -376,6 +376,14 @@ footer a {
   }
 }
 @media print {
+  :root {
+    color-scheme: light;
+    --ink: black;
+    --body: #222;
+    --link: black;
+    color: #222;
+    background: white;
+  }
   .mast nav,
   .mast .download,
   .contents,
