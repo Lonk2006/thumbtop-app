@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href="https://thumbtop.app/security.html" />
+    <meta
+      name="description"
+      content="How Thumbtop pairs your devices, secures screen and input data, and uses private iCloud records to make a direct connection."
+    />
+    <title>How Thumbtop connects to your Mac</title>
+    <link rel="icon" href="assets/thumbtop.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="article.css?v=3" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap mast">
+      <a class="brand" href="index.html"
+        ><img src="assets/mark.svg" width="27" height="27" alt=""/>Thumbtop</a
+      >
+      <nav aria-label="Main">
+        <a href="index.html">Overview</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <a class="download" href="index.html#download">Mac status</a>
+    </header>
+    <main class="wrap" id="main">
+      <div class="hero">
+        <p class="eyebrow">Connection security</p>
+        <h1>How Thumbtop connects to your Mac</h1>
+        <p>Thumbtop 1.0 uses Apple’s CryptoKit for encryption, key agreement and signatures. Thumbtop defines the steps for pairing, approving a connection and sending data. These steps are specific to Thumbtop. This description covers builds 37 and 39. The <strong>From anywhere</strong> connection and Watch power controls described below are specific to build 39.</p>
+        <nav class="contents" aria-label="On this page">
+          <a href="#pair">Pairing</a>
+          <a href="#session">Encryption</a>
+          <a href="#access">Away Access</a>
+          <a href="#direct">From anywhere</a>
+          <a href="#visibility">Privacy</a>
+        </nav>
+      </div>
+      <section class="row" id="pair">
+        <h2>Pair beside your Mac</h2>
+        <div>
+          <ol class="steps" role="list">
+            <li>Start sharing on the Mac. Its QR code contains a private network address, a random invitation ID, an expiry time and a random 256-bit secret. The invitation lasts 90 seconds. Treat it like a password.</li>
+            <li>Scan the code on a trusted network. The Mac creates a fresh P-256 key for the connection. The other device uses that public key and the invitation secret to start a Hybrid Public Key Encryption (HPKE) exchange in pre-shared key mode.</li>
+            <li>Compare all six digits on both screens. Each device contributes a fresh random value. The scanning device sends a SHA-256 commitment to its value, receives the Mac’s value, then reveals its own. The Mac checks the commitment. Both devices use HMAC-SHA256 with a key from this session to calculate the digits.</li>
+            <li>Approve on the Mac within 45 seconds only if the digits match. <strong>Connect Once</strong> leaves no saved pairing. <strong>Connect and Save</strong> stores a separate secret for that device in each device’s local Keychain. Removing the device on your Mac ends its access.</li>
+          </ol>
+        </div>
+      </section>
+      <section class="row" id="session">
+        <h2>What travels over the connection</h2>
+        <div>
+          <p>Local connections and connections through an existing VPN use TCP. The initial exchange includes a public key, an invitation or saved-device ID and the HPKE encapsulation. The secret stays out of these messages.</p>
+          <p>HPKE uses P-256, SHA-256 and AES-256-GCM. Its exporter provides separate keys for each direction, pairing comparison and future connections, plus a value that identifies this specific session for authentication. Thumbtop encrypts screen images, input, audio, clipboard content and file transfers as authenticated AES-GCM records. The sender and receiver track a separate counter for each direction. The receiver verifies each record before reading its contents.</p>
+          <p>On a normal share, only the last approved saved device can rejoin automatically during the same sharing period. The Mac stops waiting after two minutes without a connection.</p>
+        </div>
+      </section>
+      <section class="row" id="access">
+        <h2>Away Access and optional unlock</h2>
+        <div>
+          <p>Away Access requires separate approval on your Mac for one saved device. The Mac records a P-256 signing public key. Each time you connect, Face ID or Touch ID authorizes the Secure Enclave to sign a fresh challenge. The signature covers the purpose, device ID, random challenge and current session. The Mac checks it against the enrolled public key. Your biometric data stays on your device.</p>
+          <p>If you set up <strong>Unlock</strong>, the Mac encrypts its login password with a random AES-256-GCM key. HPKE seals that key to a separate P-256 Secure Enclave key on your device. After biometric approval, the device returns the recovered key over the encrypted session. The Mac decrypts and uses the password locally. This describes the saved unlock feature. Text you type yourself travels as input.</p>
+        </div>
+      </section>
+      <section class="row" id="direct">
+        <h2>From anywhere in build 39</h2>
+        <div>
+          <p>This optional beta is off by default. Set up Away Access first, then enable From anywhere on both devices using the same Apple Account.</p>
+          <p><strong>Find the Mac.</strong> The devices use HKDF-SHA256 with the saved pairing secret to derive record names, separate note keys and a separate secret for networking. They exchange fixed-size AES-GCM encrypted notes in your private iCloud database. Notes contain candidate addresses and ports, attempt IDs, timestamps and temporary public keys. The devices check freshness and match replies to the current attempt. Cleanup can fail, leaving an expired encrypted note.</p>
+          <p><strong>Try a route.</strong> Cloudflare or Google STUN servers can see the public address during a lookup. The devices authenticate UDP probes with separate HMAC-SHA256 keys for each direction. If you enable <strong>Let your router help</strong>, the Mac can request a temporary UDP mapping for ten minutes, renew it while in use and ask to close it afterward. The router controls the actual duration.</p>
+          <p><strong>Connect directly.</strong> Each attempt uses fresh CryptoKit Curve25519 key agreement. HKDF-SHA256 combines the shared result with the secret derived for networking and binds the directional keys to both attempts and public keys. AES-GCM protects the numbered UDP packets. The normal HPKE session and Away Access checks still run inside this connection. iCloud carries connection notes. Your screen and input travel between the devices.</p>
+          <p>Some networks block a direct path. You may need an existing private VPN. Thumbtop does not route other apps’ traffic.</p>
+        </div>
+      </section>
+      <section class="row" id="visibility">
+        <h2>Who else can see information</h2>
+        <div>
+          <p>Network operators can observe addresses, timing and traffic volumes. A VPN provider may relay encrypted traffic. Apple handles iCloud account and record metadata.</p>
+          <p>A paired Apple Watch communicates through its iPhone using WatchConnectivity. With previews enabled during a control session, the Watch can request a still image that disappears within six seconds. In build 39, Lock and Wake use temporary device choices and require separate power permission. These power controls are unavailable over From anywhere. Wake on LAN reveals the selected adapter’s hardware address to the local network.</p>
+          <p><strong>Ask your Mac</strong> is separate and off by default. If enabled and approved, it sends the request, visible display images and control names through Claude Code on your Mac. Check which service your installation uses before enabling it.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>Thumbtop · Connection security</span>
+      <a href="support.html#contact">Contact support</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="#top">Back to top</a>
+    </footer>
+  </body>
+</html>
