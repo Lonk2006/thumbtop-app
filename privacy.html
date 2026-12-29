@@ -6,7 +6,7 @@
     <link rel="canonical" href="https://thumbtop.app/privacy.html" />
     <meta
       name="description"
-      content="How Thumbtop uses the camera, local network, audio, input, device authentication and saved pairings."
+      content="How Thumbtop shares data between devices, what stays in Keychain and when iCloud, network providers, Siri, Apple Watch or your AI provider receive information."
     />
     <title>Privacy policy · Thumbtop</title>
     <link rel="icon" href="assets/thumbtop.png" />
@@ -28,14 +28,21 @@
     </header>
     <main class="wrap" id="main">
       <div class="hero">
-        <p class="eyebrow">iPhone, iPad and Mac</p>
+        <p class="eyebrow">iPhone, iPad, Apple Watch and Mac</p>
         <h1>Privacy policy</h1>
         <p>
-          Thumbtop connects your devices directly. Your Mac sends its picture to the device you approve. You
-          decide when to allow input, share sound or save a pairing.
+          You choose which device sees your Mac’s screen and whether it can control the Mac.
+          Optional features can use iCloud for connection details or share information with your
+          AI provider through Claude Code.
+        </p>
+        <p>
+          This policy covers Thumbtop 1.0 through build 39. Build 37 has no From anywhere connection
+          or Watch power controls. <a href="security.html">How connections work</a>
         </p>
         <nav class="contents" aria-label="On this page">
           <a href="#session">Sessions</a>
+          <a href="#anywhere">From anywhere</a>
+          <a href="#power">Power, Siri and Watch</a>
           <a href="#controls">Controls</a>
           <a href="#audio">Audio</a>
           <a href="#storage">Storage</a>
@@ -45,7 +52,7 @@
         </nav>
         <p>
           Published by <span id="publisher">Riyaan Aldimassi</span>. In effect from
-          <span id="effective-date">2026-12-27</span>.
+          <span id="effective-date">2026-12-28</span>.
         </p>
       </div>
       <section class="row" id="session">
@@ -63,8 +70,10 @@
             private. Check the address and compare all six digits before approving.
           </p>
           <p>
-            Local Network access lets the devices communicate. They encrypt screen and input data between
-            them. A network or VPN operator can observe addresses, timing, traffic volume and a random pairing
+            Local Network access lets the devices communicate. They encrypt the live session, including
+            screen, input, sound and files. Local Wi-Fi and your own VPN work without iCloud discovery.
+            A network or VPN operator can observe addresses, timing and traffic volume. On local
+            or VPN connections, an observer of the initial exchange can see a random pairing
             identifier that may link repeat visits. <strong>Check connection</strong> exchanges temporary
             identifiers with the Mac to time five round trips. The measurements stay in memory during the
             session.
@@ -78,21 +87,30 @@
           </p>
           <h3>Who can return</h3>
           <p>
-            Each regular share requires Mac approval. One viewer can connect at a time. Only the most recently
+            Every live iPhone or iPad session requires Plus or an active trial, including
+            <strong>Connect Once</strong> and <strong>View Only</strong>. Each regular share requires
+            Mac approval. One viewer can connect at a time. Only the most recently
             approved saved viewer may rejoin automatically while the share remains available. After a
             disconnect the regular share waits up to two minutes. A new code cancels automatic rejoin.
           </p>
           <p>
-            With Plus, you can set up <strong>Away Access</strong> locally for one saved device. Between
-            connections the Mac waits without sending a picture. Disconnecting leaves Away Access on. Use
-            <strong>Stop Sharing</strong> on the Mac to end availability. You can let Away Access turn itself
-            back on after a lock, sleep or restart. To do that, the Mac keeps the device’s pairing ID, the
-            names and IDs of the approved displays, the network address, your control, sound, microphone and
-            stay-awake choices and the date of last use in its Keychain. It keeps no password for this.
-            Thumbtop then also opens when you log in. <strong>Stop Sharing</strong> deletes what was kept.
-            Without this option, and unless that device can unlock your Mac, stop sharing before locking the
-            Mac or putting it to sleep. Lock detection can miss events.
+            With Plus, you can set up <strong>Away Access</strong> in person for one saved device per Mac.
+            Between connections the Mac waits without sending a picture. Disconnecting leaves Away Access
+            on. Click <strong>Stop Sharing</strong> on the Mac to end availability.
           </p>
+          <h3>Resuming Away Access</h3>
+          <p>
+            You can let Away Access resume after a lock, when the Mac wakes or after login following a
+            restart. For this, the Mac keeps the device’s pairing ID, approved display names and IDs,
+            network address, control, sound, microphone and stay-awake choices and date of last use in
+            its Keychain. This option stores no password. Thumbtop also opens at login.
+            <strong>Stop Sharing</strong> clears the resume settings.
+          </p>
+          <p>
+            If the device can’t unlock your Mac and you haven’t enabled automatic return, stop sharing
+            before locking the Mac or putting it to sleep. Lock detection can miss events.
+          </p>
+          <h3>Unlocking and covering the displays</h3>
           <p>
             <strong>Unlock with Face ID</strong> is off until you set it up at the Mac with your Mac password.
             The Mac keeps that password in its Keychain, encrypted with a key that only Face ID or Touch ID on
@@ -103,9 +121,110 @@
           </p>
           <p>
             The optional <strong>Privacy Curtain</strong> covers the Mac’s displays and ignores its keyboard,
-            mouse and trackpad while you are connected. Thumbtop checks those events only to block them and
-            does not record them. Anyone at the Mac can press Control-Command-Q to lock it and sign in.
+            mouse and trackpad while you’re connected. If you enable <strong>Lock on local input</strong>,
+            a local key press, click, scroll or pointer movement requests a lock while the curtain is up.
+            Thumbtop checks these events without recording them. Anyone at the Mac can still press
+            Control-Command-Q to lock it and sign in.
           </p>
+        </div>
+      </section>
+      <section class="row" id="anywhere">
+        <h2>From anywhere (beta)</h2>
+        <div>
+          <p>
+            This optional Plus feature starts off. With Away Access set up and the same Apple Account on
+            both devices, you can enable it to find a direct route over the internet.
+            <strong>Check What Works</strong> can test the route without opening your desktop.
+          </p>
+          <h3>Private iCloud notes</h3>
+          <p>
+            The devices exchange short-lived connection notes in your private iCloud database using
+            Apple’s CloudKit. A note can include possible network addresses and ports, temporary connection
+            information including public keys, a time and a random request identifier. Thumbtop encrypts each note using your
+            saved pairing before sending it.
+          </p>
+          <p>
+            Apple handles account and record metadata, including the timing of requests. A silent Apple
+            notification can prompt the Mac to retrieve and check a note. Your live screen, input, audio
+            and files travel directly between your devices over an encrypted connection. CloudKit doesn’t
+            carry the live session.
+          </p>
+          <p>
+            Notes expire within minutes. Thumbtop tries to remove them after each attempt. If removal
+            fails, an expired, encrypted note can stay in iCloud until replaced. Turning off the feature
+            stops new attempts on that device. It doesn’t guarantee immediate deletion from iCloud.
+          </p>
+          <h3>Address lookups and your router</h3>
+          <p>
+            To find their public addresses, the devices can send lookups to STUN servers run by
+            Cloudflare or Google. The provider can see the public IP address, port and timing of the
+            lookup. The request contains no screen content.
+          </p>
+          <p>
+            <strong>Let your router help</strong> is a separate Mac setting, off by default. When enabled,
+            Thumbtop can ask your router to open a UDP port for ten minutes, renew it while
+            in use and request closure afterward. Your router controls the actual duration. This can make the port reachable from the internet. Pairing and approval
+            still apply.
+          </p>
+          <p>
+            Firewalls and some forms of network address translation can prevent a direct connection.
+            If you use a separate <a href="#others">VPN</a>, its provider may relay encrypted traffic
+            and handle connection metadata.
+          </p>
+          <div class="actions"><a href="support.html#anywhere">Setup and alternatives</a></div>
+        </div>
+      </section>
+      <section class="row" id="power">
+        <h2>Power, Siri and Apple Watch</h2>
+        <div>
+          <h3>Power controls</h3>
+          <p>
+            You can authorize one device with Away Access to check lock, display, lid and battery status
+            or request a lock, sleep or wake. Outside a session, authenticated power commands use Face ID
+            or Touch ID and an encrypted connection. A local wake packet can go out before that check.
+            Power controls can’t sign in, unlock the Mac or start screen sharing. They’re unavailable
+            over the direct From anywhere route.
+          </p>
+          <h3>Local wake packets</h3>
+          <p>
+            When you enable <strong>Wake on LAN</strong>, your device saves the selected Mac network
+            adapter’s hardware address in its local Keychain. When you request a network wake, the
+            device sends an <strong>unencrypted</strong> wake packet containing that address to the
+            saved local address before the Mac can respond. Other devices on that network may see the
+            hardware address. Use only a trusted local network.
+          </p>
+          <p>
+            Turn off <strong>Power controls</strong> on the Mac to revoke access. Choose
+            <strong>Forget Mac</strong> on the device to erase its saved copy. Revoking access can’t
+            recall a hardware address already shared. Sending a packet doesn’t guarantee a wake.
+          </p>
+          <h3>Siri and Shortcuts</h3>
+          <p>
+            <strong>Put Computer to Sleep</strong> opens Thumbtop on your iPhone or iPad. Siri or Shortcuts
+            can show eligible saved Mac names and ask which one to use. Check the Mac’s name before
+            confirming the request to lock and sleep. Siri and Shortcuts follow your Apple settings.
+          </p>
+          <h3>Watch controls and previews</h3>
+          <p>
+            Your paired Apple Watch can ask the open, unlocked iPhone app for the names of saved Macs
+            with Lock or Wake available. It receives temporary identifiers and available controls.
+            Requests go through your iPhone using WatchConnectivity. The Watch receives no Mac pairing
+            keys.
+          </p>
+          <p>
+            <strong>Allow Watch previews</strong> starts off. If you enable it in an iPhone control
+            session, each tap on <strong>Peek</strong> requests one still picture of the shared display.
+            Anyone looking at the Watch can see that picture. Thumbtop hides it within six seconds of
+            the request and doesn’t save it.
+          </p>
+          <p>
+            Turn off previews, leave the iPhone app or disconnect to end consent. A picture already
+            delivered can remain visible briefly. Revocation can’t erase someone else’s screenshot.
+          </p>
+          <div class="actions">
+            <a href="support.html#power">Power setup</a>
+            <a href="support.html#watch">Watch and Siri help</a>
+          </div>
         </div>
       </section>
       <section class="row" id="controls">
@@ -118,6 +237,8 @@
               pointer actions. Input goes to the focused app, which may be on a different display. This
               includes password boxes if you type into one. What you type is encrypted on its way to your Mac
               and Thumbtop keeps no input log. Other apps may store or transmit what you enter.
+              <strong>Simulator touch</strong> sends pointer drags to the Mac. App zoom sends keyboard
+              shortcuts to the front Mac app. Picture zoom stays on the viewing device.
             </dd>
             <dt>Thumb search and Mac apps</dt>
             <dd>
@@ -135,6 +256,13 @@
               The device remembers the names of apps, links, Shortcuts and actions you use often so it can
               suggest them. It does not keep menu commands or the text you type. Choosing an item can reveal
               its windows.
+            </dd>
+            <dt>Links you add or import</dt>
+            <dd>
+              The Mac reads the Raycast or Tinycast JSON export you choose locally. It saves accepted link
+              names, web addresses and folder paths on the Mac. Review them before sharing and use
+              <strong>Remove</strong> in Thumb search to delete individual links. Opening a web link on the
+              Mac contacts the destination through your browser.
             </dd>
             <dt>Spaces</dt>
             <dd>
@@ -166,10 +294,11 @@
             </dd>
             <dt>Files</dt>
             <dd>
-              Files go directly between your paired devices, encrypted, after you choose them or tap to accept
-              them. The Mac saves them in Downloads and never opens them. The device can get files you copied
-              in the Finder but can’t browse your Mac. Files waiting to be sent or received are kept on the
-              device for up to a day. Saving a picture to Photos uses permission to add pictures only.
+              Files travel directly between your devices, encrypted, after you choose them, drop them
+              onto the live picture or tap to accept them. The Mac saves them in Downloads and leaves
+              them closed. The device can get files you copied in the Finder but can’t browse your Mac.
+              Files waiting to be sent or received stay on the device for up to a day. Saving a picture
+              to Photos uses permission to add pictures only.
               Thumbtop can’t see your photo library.
             </dd>
             <dt>Fit to iPhone or iPad</dt>
@@ -204,7 +333,8 @@
             <dt>Several Macs</dt>
             <dd>
               The list of saved Macs keeps a symbol and the last time you connected to each. While the list is
-              open, Thumbtop briefly contacts your saved Macs to see which are available.
+              open, Thumbtop can briefly contact your saved Macs to see which are available. Switching
+              Macs disconnects the current one first.
             </dd>
             <dt>Saved logins</dt>
             <dd>
@@ -231,20 +361,41 @@
               This is off until you turn it on at the Mac. It adds Thumbtop to Claude Code’s settings file and
               leaves a backup beside it. While a device with control is connected, the Mac sends it the folder
               name, the first line of your request, the current step and the last message of each Claude Code
-              session on that Mac. Thumbtop hides what looks like a password or key in those. When Claude Code
+              session on that Mac. Thumbtop tries to hide passwords and keys in these summaries.
+              It can miss some. When Claude Code
               asks for permission, the device shows the whole command or file change, which can include
               passwords and keys. Thumbtop keeps this in memory only.
             </dd>
-            <dt>Ask your Mac</dt>
+            <dt id="ask">Ask your Mac</dt>
             <dd>
-              This is off until you turn it on at the Mac and agree on the device. It uses the Claude Code you
-              installed and signed in to. While a task runs, your request, pictures of the shared display, and
-              the names of its apps, windows, websites and buttons go to Anthropic, the company that makes
-              Claude, through your own account. This uses your plan or credits. Anthropic handles that
-              information under its own terms and privacy policy, and may keep it. We don’t receive it, and
-              Thumbtop keeps nothing after the task. Thumbtop asks you before most actions that send, delete,
-              buy or change something, but it can miss some, so watch it while it works. Close anything
-              private first. You can withdraw your agreement in the device’s settings.
+              Ask your Mac is off by default. It requires Claude Code on your Mac. Check
+              <a href="#provider">which service receives your data</a> before you allow sharing.
+              Your iPhone or iPad asks before the first task on each connection. If you agree,
+              you can send more tasks on that connection without another sharing prompt.
+              This permission ends when you disconnect or turn it off. Thumbtop doesn’t save
+              your approval for the next connection. The Mac’s feature switch stays on until
+              you turn it off.
+            </dd>
+            <dd>
+              During a task, Claude Code on your Mac can share your request and JPEG images of the
+              entire shared display with your AI provider or a work gateway. Images can include other
+              windows and notifications. Claude Code can also share the active app’s name, window title,
+              website host name and the labels, positions and states of controls. These details help
+              the service understand what’s on screen and choose actions. Close private windows first.
+            </dd>
+            <dd>
+              Thumbtop asks before many actions that send, delete, buy or change something, but can
+              miss some. Watch as it works. The last task and result can remain in memory on
+              your Mac and mobile device. Thumbtop asks Claude Code to skip saving a resumable
+              session. Claude Code can still keep local files.
+            </dd>
+            <dd>
+              To withdraw permission while connected, stop any running task and wait for it to end.
+              On your iPhone or iPad, open <strong>••• → Settings</strong> and turn off
+              <strong>Share tasks and screen images</strong>. Earlier versions may remember your
+              choice across connections and show a different switch name. To stop future use from
+              all devices, turn off <strong>Features → Ask your Mac</strong> on the Mac.
+              Turning this off can’t recall information already sent.
             </dd>
             <dt>Microphone suggestions</dt>
             <dd>
@@ -309,14 +460,16 @@
             <dd>
               Each device stores the other device’s name, the Mac’s address, a pairing ID and a secret in its
               local Keychain. Device labels can identify people. The mobile device also stores any Mac
-              nickname you choose.
+              nickname you choose. From anywhere preferences remember whether this device and previously
+              contacted Macs support or enable that option.
             </dd>
             <dt>Biometric Away Access with Plus</dt>
             <dd>
               Face ID or Touch ID authorizes a Thumbtop connection on the iPhone or iPad. With Unlock enabled
-              separately, it can also unlock your Mac. It cannot wake a sleeping Mac or sign in after a
-              restart. Any enrolled fingerprint can approve a connection. Thumbtop receives no face images,
-              fingerprint templates or biometric measurements.
+              separately, it can also unlock your Mac. Biometric approval alone can’t wake a sleeping Mac
+              or sign in after a restart. Local network wake needs separate setup. Anyone enrolled in
+              Face ID or Touch ID on that device can approve a connection. Thumbtop receives no face
+              images, fingerprint templates or biometric measurements.
             </dd>
             <dd>
               The mobile Keychain holds a sealed, device-bound representation of a Secure Enclave key. The Mac
@@ -344,11 +497,15 @@
         <div>
           <h3>App Store purchases</h3>
           <p>
-            Apple processes lifetime purchases, yearly subscriptions and renewals for Plus and may associate
-            them with your Apple Account. Thumbtop uses StoreKit on your device to check access and respond to
-            transaction updates. We do not ask for payment details or send receipts to a Thumbtop server.
-            Apple may request authentication when you restore. Restoring Plus cannot recover deleted pairing
-            keys.
+            Apple handles purchases and renewals through your Apple Account. If eligible, you may
+            see a <a href="support.html#plus">three-day free trial of Plus Yearly</a>. Lifetime has
+            no trial. Thumbtop uses StoreKit on your device to check trial eligibility
+            and current access, and to respond to transaction updates. We do not ask for payment details
+            or send receipts to a Thumbtop server.
+          </p>
+          <p>
+            Apple may request authentication when you restore Plus. Restoring Plus cannot recover
+            deleted pairing keys. Removing a pairing does not cancel a subscription.
           </p>
           <h3>Your VPN</h3>
           <p>
@@ -356,27 +513,36 @@
             separately configured VPN provider may relay encrypted traffic and handle connection metadata
             under its own privacy policy.
           </p>
-          <h3>Anthropic</h3>
+          <h3 id="provider">Claude Code and your provider</h3>
           <p>
-            Only if you turn on <strong>Ask your Mac</strong>, your own copy of Claude Code sends your request
-            and pictures of the shared display, with every window you can see on it, to Anthropic through your
-            Claude account. Anthropic’s terms and privacy policy apply to it. We receive none of it.
+            <a href="#ask">Ask your Mac</a> uses your own account and plan or credits.
+            Claude Code’s settings on each Mac determine whether Anthropic, another AI provider
+            or your organization’s gateway receives your data. A gateway may pass it on to a
+            provider. Check your setup or ask your administrator before sharing. If you’re unsure
+            who receives your data, leave Ask your Mac off. Thumbtop’s publisher does not receive
+            these requests or images.
           </p>
-          <h3>New versions of the Mac app</h3>
           <p>
-            Once a day, the Mac app checks the update feed on GitHub Pages for a new version. The request is
-            the same from every Mac. It has no cookies or identifiers and says nothing about you or your Mac.
-            As with any web page, the web host sees the IP address it comes from. The new version is
-            downloaded when you choose it, or by itself if you turn that on. Before it is installed, macOS
-            checks it with Apple, as it does with other apps. To stop the daily check, open the Thumbtop menu
-            on your Mac and turn off <strong>Check Once a Day</strong> under
-            <strong>Automatic Updates</strong>. The iPhone and iPad app is updated by the App Store and never
-            does this.
+            How long information is kept depends on the provider, plan, settings and any separate
+            agreement. Anthropic generally keeps Claude Code data for 30 days. For personal accounts
+            with model improvement enabled, that period can extend to five years. Commercial agreements
+            and exceptions can change these periods. Review
+            <a href="https://code.claude.com/docs/en/data-usage">Claude Code data use and retention</a>
+            or ask your provider about access and deletion.
+          </p>
+          <h3>Mac update checks</h3>
+          <p>
+            Mac downloads and automatic updates are temporarily paused. An installed Mac app
+            may still check GitHub Pages for updates once a day. That check can fail during the
+            pause. It sends no cookies or pairing identifiers. The host can see your IP address.
+            To stop automatic checks, open the Thumbtop menu on the Mac and turn off
+            <strong>Automatic Updates → Check Once a Day</strong>. Apple handles App Store
+            updates for iPhone and iPad.
           </p>
           <h3>Website, downloads and support</h3>
           <p>We don’t add forms or analytics to this site.</p>
           <p id="providers">
-            GitHub hosts this site and the Mac download. It receives your IP address and the pages you
+            GitHub hosts this site. It receives your IP address and the pages you
             request, and may log them under its own privacy policy. If you write to support, our email
             provider handles your message. We use it only to answer you.
           </p>
@@ -390,8 +556,12 @@
         <div>
           <p>
             Click <strong>Stop Sharing</strong> in the Mac window or menu bar. During Away Access you can also
-            choose <strong>Stop Away Access</strong> under <strong>•••</strong> on the phone’s toolbar. Verify
-            confirmation. Stopping leaves saved pairings intact.
+            choose <strong>Stop Away Access</strong> under <strong>••• → Settings</strong> on the mobile
+            device. Check for confirmation. Stopping leaves saved pairings intact.
+          </p>
+          <p>
+            To disable iCloud discovery, turn off <strong>From anywhere</strong> on both devices.
+            You can disable <strong>Let your router help</strong> separately on the Mac.
           </p>
           <p>
             To remove a pairing, open <strong>Paired devices</strong> on your Mac and confirm
