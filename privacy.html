@@ -24,7 +24,7 @@
         <a href="support.html">Support</a>
         <a href="privacy.html" aria-current="page">Privacy</a>
       </nav>
-      <a class="download" href="index.html#download">Mac status</a>
+      <a class="download" href="index.html#download">Get for Mac</a>
     </header>
     <main class="wrap" id="main">
       <div class="hero">
@@ -36,8 +36,8 @@
           AI provider through Claude Code.
         </p>
         <p>
-          This policy covers Thumbtop 1.0 through build 39. Build 37 has no From anywhere connection
-          or Watch power controls. <a href="security.html">How connections work</a>
+          This policy covers Thumbtop 1.0 through build 40. Build 37 has no From anywhere connection
+          or Watch power controls. <a href="security.html">How builds 37 and 39 connect</a>
         </p>
         <nav class="contents" aria-label="On this page">
           <a href="#session">Sessions</a>
@@ -51,7 +51,7 @@
           <a href="#requests">Contact</a>
         </nav>
         <p>
-          Published by <span id="publisher">Riyaan Aldimassi</span>. In effect from
+          Published by <span id="publisher">Riyaan Aldimassi</span>. Last updated
           <span id="effective-date">2026-12-28</span>.
         </p>
       </div>
@@ -161,10 +161,28 @@
             lookup. The request contains no screen content.
           </p>
           <p>
-            <strong>Let your router help</strong> is a separate Mac setting, off by default. When enabled,
-            Thumbtop can ask your router to open a UDP port for ten minutes, renew it while
-            in use and request closure afterward. Your router controls the actual duration. This can make the port reachable from the internet. Pairing and approval
-            still apply.
+            <strong>Let your router help</strong> is a separate Mac setting, off by default.
+            Your Mac remembers this choice. When enabled, Thumbtop can ask your router to open a UDP
+            port for ten minutes, renew it while in use and request closure afterward.
+            Your router controls the actual duration. This can make the port reachable from the
+            internet. Pairing and approval still apply.
+          </p>
+          <h3 id="router-search">Optional local router search</h3>
+          <p>
+            With <strong>Let your router help</strong> on, Thumbtop first asks your router directly.
+            If those checks fail, Mac build 40 can send one additional search on your local network
+            per connection attempt. This is a UPnP discovery request sent by multicast.
+          </p>
+          <p>
+            Other devices on the same Wi-Fi or Ethernet network can see this local request,
+            your Mac’s local IP address and the port it used. The search contains no device name,
+            pairing details or screen content. Thumbtop only uses replies from the router’s local address.
+          </p>
+          <p>
+            To stop these requests, stop sharing on the Mac. Open
+            <a href="support.html#router">Connection → From anywhere</a>, turn off
+            <strong>Let your router help</strong> and click <strong>Done</strong>.
+            You can still try a direct connection with router help off.
           </p>
           <p>
             Firewalls and some forms of network address translation can prevent a direct connection.
@@ -532,12 +550,12 @@
           </p>
           <h3>Mac update checks</h3>
           <p>
-            Mac downloads and automatic updates are temporarily paused. An installed Mac app
-            may still check GitHub Pages for updates once a day. That check can fail during the
-            pause. It sends no cookies or pairing identifiers. The host can see your IP address.
-            To stop automatic checks, open the Thumbtop menu on the Mac and turn off
-            <strong>Automatic Updates → Check Once a Day</strong>. Apple handles App Store
-            updates for iPhone and iPad.
+            By default, Thumbtop checks GitHub Pages for updates about once a day while the Mac app
+            is running. The updater sends no cookies or pairing identifiers. GitHub can see your
+            IP address and the files requested. To stop these checks, open the Thumbtop menu
+            and turn off <strong>Automatic Updates → Check Once a Day</strong>.
+            <strong>Download New Versions</strong> is off by default. You choose when to install.
+            Apple handles App Store updates for iPhone and iPad.
           </p>
           <h3>Website, downloads and support</h3>
           <p>We don’t add forms or analytics to this site.</p>
