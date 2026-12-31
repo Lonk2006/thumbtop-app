@@ -223,7 +223,7 @@ footer a:hover {
   inset: 0;
   background:
     linear-gradient(transparent 57%, rgba(0, 0, 0, 0.36) 78%, #000 100%),
-    radial-gradient(ellipse 55% 58% at bottom left, #000b, transparent),
+    radial-gradient(ellipse 62% 70% at bottom left, #000 9%, #000b 46%, transparent),
     radial-gradient(ellipse 38% 37% at bottom right, #0007, transparent);
   pointer-events: none;
 }
@@ -241,9 +241,101 @@ h1 {
   font-weight: 500;
   text-shadow: 0 1px 18px #0004;
 }
+.lead {
+  width: min(100%, 29rem);
+  min-width: 0;
+}
+.signup {
+  width: min(100%, 25.5rem);
+  margin-top: 22px;
+  pointer-events: auto;
+}
+.signup-fields,
+.signup-success:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid #ffffff54;
+  background: rgba(22, 22, 25, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 16px;
+}
+.signup-fields:focus-within {
+  border-color: #94caff;
+  box-shadow: 0 0 0 2px #81beff45;
+}
+#signup-email {
+  background: transparent;
+  color: white;
+  min-width: 0;
+  flex: 1;
+  height: 44px;
+  padding: 0 4px 0 12px;
+  border: 0;
+  outline: none;
+  font: inherit;
+  font-size: max(16px, 1rem);
+  letter-spacing: -.02em;
+}
+#signup-email::placeholder {
+  color: #bfbfc5;
+  opacity: 1;
+}
+.signup button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: .9375rem;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  background: #fff;
+  color: #080809;
+  border-radius: 11px;
+}
+.signup button:hover {
+  background: #e0e0e4;
+}
+.signup button:disabled {
+  cursor: wait;
+  background: #dddde2;
+}
+.signup-success:not(:empty) {
+  justify-content: center;
+  min-height: 56px;
+  gap: 10px;
+  font-weight: 550;
+  color: #fff;
+}
+.signup-success:not(:empty)::before {
+  content: "";
+  width: 6px;
+  height: 12px;
+  margin: 0 3px 3px 0;
+  border: solid #93e5ae;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+#signup-note,
+#signup-error:not(:empty) {
+  margin-top: 9px;
+  font-size: .875rem;
+  line-height: 1.45;
+  color: #cdced3;
+  text-shadow: 0 1px 4px #000;
+}
+#signup-note a {
+  margin-left: .22em;
+}
+#signup-error:not(:empty) {
+  color: #ffbcad;
+}
 .actions {
-  gap: 23px;
-  margin-top: 24px;
+  gap: 24px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  row-gap: 0;
 }
 .actions a,
 .chapters button {
@@ -267,13 +359,22 @@ h1 {
   color: black;
 }
 .play {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
   font-size: 0.91rem;
   padding: 10px 0;
   letter-spacing: -0.01em;
-  text-decoration-color: #fff9;
+  text-decoration: none;
+  font-weight: 500;
+}
+.play svg {
+  width: 18px;
+  height: 18px;
 }
 .play:hover {
-  text-decoration-color: #fff;
+  text-decoration: underline;
 }
 .chapters {
   text-align: right;
@@ -785,7 +886,7 @@ body:has(dialog[open]) {
     position: relative;
     inset: auto;
     width: 100%;
-    height: min(102vw, 61svh);
+    height: min(102vw, 55svh);
   }
   .stage video {
     max-width: none;
@@ -819,10 +920,13 @@ body:has(dialog[open]) {
   h1 {
     font-size: clamp(1.85rem, 6.8vw, 2.6rem);
   }
+  .signup {
+    margin: 20px auto 0;
+  }
   .actions {
     justify-content: center;
-    margin-top: 21px;
-    gap: 18px;
+    margin-top: 10px;
+    column-gap: 18px;
   }
   .primary {
     font-size: 0.93rem;
@@ -879,6 +983,22 @@ body:has(dialog[open]) {
     width: 76px;
   }
 }
+@media (max-width: 390px) {
+  .signup button {
+    padding-inline: 12px;
+    font-size: .875rem;
+  }
+  #signup-email {
+    padding-left: 8px;
+  }
+  .actions {
+    column-gap: 14px;
+  }
+  .play {
+    font-size: .875rem;
+    gap: 5px;
+  }
+}
 @media (max-width: 355px) {
   .get {
     padding-inline: 10px;
@@ -887,7 +1007,11 @@ body:has(dialog[open]) {
     margin-right: 0;
   }
   .actions {
-    gap: 13px;
+    column-gap: 12px;
+  }
+  .play svg {
+    width: 16px;
+    height: 16px;
   }
   .primary,
   .play {
@@ -899,16 +1023,30 @@ body:has(dialog[open]) {
 }
 @media (max-height: 740px) and (orientation: portrait) {
   .stage {
-    height: min(102vw, 52svh);
+    height: min(102vw, 47svh);
   }
   .chapters {
     margin: 5px 0 9px;
   }
-  .actions {
+  .signup {
     margin-top: 14px;
   }
   h1 {
     font-size: 1.74rem;
+  }
+}
+@media (max-height: 630px) and (orientation: portrait) {
+  .stage {
+    height: 40svh;
+  }
+  .actions {
+    margin-top: 3px;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-width: 960px) {
+  .stage:after {
+    background: linear-gradient(0deg, #000 0%, #000a 39%, transparent 80%),
+      radial-gradient(ellipse at bottom left, #000c, transparent 75%);
   }
 }
 @media (max-height: 540px) and (orientation: landscape) {
@@ -926,9 +1064,13 @@ body:has(dialog[open]) {
   h1 {
     font-size: 1.55rem;
   }
-  .actions {
+  .signup {
     margin-top: 12px;
-    gap: 16px;
+    max-width: min(100%, 22rem);
+  }
+  .actions {
+    margin-top: 3px;
+    column-gap: 16px;
   }
   .primary,
   .play,
